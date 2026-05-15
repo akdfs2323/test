@@ -1,0 +1,25 @@
+ข้อ 3: System Design & Audit Trail
+
+1. Database Schema
+------------------
+Table: salary_adjustments
+- id (INT, PK): ลำดับรายการ
+- emp_id (INT, FK): พนักงานที่ถูกแก้ไข
+- old_salary (DECIMAL): เงินเดือนเก่า
+- new_salary (DECIMAL): เงินเดือนใหม่
+- reason (TEXT): เหตุผลการแก้ไข
+- changed_by (INT): ไอดีผู้แก้ไข
+- changed_at (TIMESTAMP): วันเวลาที่แก้ไข
+- integrity_hash (VARCHAR): ค่า HMAC-SHA256 ป้องกันการแอบแก้ DB
+
+2. REST API Design
+------------------
+- Endpoint: PATCH /api/v1/salaries/adjust
+- Request Body:
+  {
+    "emp_id": 12345,
+    "new_salary": 60000,
+    "reason": "Promotion to Senior Developer"
+  }
+
+
